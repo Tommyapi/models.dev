@@ -1,0 +1,7 @@
+# TommyAPI is an independent relay. Client setup: https://tommyapi.com/docs/opencode/
+name = "TommyAPI"
+npm = "@ai-sdk/openai-compatible"
+opencodeai = "@opencode/ai/providers/openai-compatible"
+env = ["TOMMYAPI_API_KEY"]
+api = "https://tommyapi.com/v1"
+doc = "https://tommyapi.com/docs/opencode/"

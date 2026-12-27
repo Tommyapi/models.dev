@@ -1,0 +1,31 @@
+# TommyAPI /v1/chat/completions: https://tommyapi.com/model/deepseek-flash/
+# https://tommyapi.com/catalog.json (2026-12-27, default group), CNY/M: input 2.372728,
+# cached input 0.04745456, output 9.490912. USD 1 = CNY 6.7004 (2026-12-25,
+# https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do). No lab time multipliers here.
+# The request uses the unmodified deepseek-flash alias. The old 1017 label in
+# TommyAPI's OpenCode export predates the 1214 update: https://api-docs.deepseek.com/quick_start/pricing
+# Chat controls follow the lab: https://api-docs.deepseek.com/guides/thinking_mode
+# Toggle: thinking.type = enabled|disabled
+# Effort: reasoning_effort = low|high|max
+# Reasoning is billed as output. See https://api-docs.deepseek.com/api/create-chat-completion
+# New v2 integration only. Do not change the v1 catalog for existing clients.
+schema = 2
+v2_only = true
+base_model = "deepseek/deepseek-v4.1-flash-1214"
+
+[capabilities]
+reasoning = { supported = true, toggle = true, effort = ["low", "high", "max"], default = { type = "effort", value = "high" } }
+structured_output = true
+top_k = false
+cache = { implicit = true }
+
+[api.chat-completions]
+compatibility = { reasoning_field = "reasoning_content", max_tokens_field = "max_tokens" }
+
+[cost.text.input]
+price = 0.35411737
+cache = { read = 0.00708235 }
+
+[cost.text.output]
+price = 1.41646946
+reasoning = 1.41646946
